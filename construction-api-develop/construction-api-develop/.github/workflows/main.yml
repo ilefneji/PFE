@@ -1,0 +1,39 @@
+name: Deploy
+
+on:
+  push:
+    branches: [ develop]
+  workflow_dispatch: # must be included in your .yml file for manually triggering event
+jobs:
+  Deploy:
+    name: Deploy to VPS
+    if: github.ref_name == 'develop'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v2 
+      - name: Build & Deploy
+        env:
+            HOSTNAME: ${{secrets.SSH_HOST}}
+            USER_NAME: ${{secrets.USER_NAME}}
+            PASSWORD: ${{secrets.PASSWORD}}
+
+        run: |
+          
+          sshpass -p ${PASSWORD} ssh -o StrictHostKeyChecking=no ${USER_NAME}@${HOSTNAME} '
+
+              cd /home/${{secrets.USER_NAME}}/workspace/construction/construction-api &&
+              export NVM_DIR=/home/${{secrets.USER_NAME}}/.nvm &&
+              export NVM_BIN=/home/${{secrets.USER_NAME}}/.nvm/versions/node/v18.18.2/bin &&
+              export PATH=/home/${{secrets.USER_NAME}}/.nvm/versions/node/v18.18.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin &&
+              source /home/${{secrets.USER_NAME}}/.nvm/nvm.sh &&    
+              git remote set-url origin https://x-access-token:${{ secrets.GH_TOKEN }}@github.com/ZETA-BOX-Tunisia/construction-api.git/ &&
+              git pull &&
+                
+              npm i &&
+              npx prisma migrate dev &&
+              npx prisma migrate deploy &&
+              npm run build &&
+              pm2 delete construction
+              pm2 start npm --name  construction -- run start
+              '

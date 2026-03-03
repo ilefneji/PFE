@@ -1,0 +1,1 @@
+export 'presentation/pages/lots_screen.dart';

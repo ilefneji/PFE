@@ -1,0 +1,14 @@
+{
+  "client_id": "9eb2c632-dd33-4fe9-aa99-ec4118b75759",
+  "authorization_user_agent": "DEFAULT",
+  "redirect_uri": "msauth://com.zetabox.constructionflutter/SDthMpLqJa6srROExT1TXNRWjrU%3D",
+  "authorities": [
+    {
+      "type": "AAD",
+      "audience": {
+        "type": "AzureADMultipleOrgs",
+        "tenant_id": "organizations"
+      }
+    }
+  ]
+}

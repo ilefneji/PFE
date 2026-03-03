@@ -1,0 +1,1 @@
+# An example for stack_avatar package

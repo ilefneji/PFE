@@ -1,0 +1,13 @@
+import { Module } from '@nestjs/common';
+import { NotificationService } from './notification.service';
+import { NotificationController } from './notification.controller';
+import { PrismaService } from 'src/prisma/prisma.service';
+import { FirebaseModule } from 'src/firebase/firebase.module';
+
+@Module({
+  imports: [FirebaseModule],
+  controllers: [NotificationController],
+  providers: [NotificationService, PrismaService],
+  exports: [NotificationService] // Export to make it available in other modules
+})
+export class NotificationModule {}

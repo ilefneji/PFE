@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "420672794830",
+    "project_id": "project-pi-63837",
+    "storage_bucket": "project-pi-63837.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:420672794830:android:b7d8d668598e7d35aca09f",
+        "android_client_info": {
+          "package_name": "com.zetabox.constructionflutter"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "420672794830-fq67k83i2fd3nf0assb8jgsg49io4h0a.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.zetabox.constructionflutter",
+            "certificate_hash": "483b613292ea25aeacad1384c53d535cd4568eb5"
+          }
+        },
+        {
+          "client_id": "420672794830-a84blj1g36egfgaagvgcs8m3rhakn59k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCU2iIVUFX2oYUNLCFkhJuZWsP0sbWz7hE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "420672794830-a84blj1g36egfgaagvgcs8m3rhakn59k.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "420672794830-8jdp5qe3bkppqoe6j140audgjr9on145.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.constructionflutter"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

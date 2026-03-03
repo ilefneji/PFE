@@ -1,0 +1,90 @@
+Index: lib/app/core/widgets/custom_avatar_widget.dart
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/lib/app/core/widgets/custom_avatar_widget.dart b/lib/app/core/widgets/custom_avatar_widget.dart
+--- a/lib/app/core/widgets/custom_avatar_widget.dart	
++++ b/lib/app/core/widgets/custom_avatar_widget.dart	(date 1731507927034)
+@@ -2,46 +2,54 @@
+ import 'package:cached_network_image/cached_network_image.dart';
+ import 'package:flutter_advanced_avatar/flutter_advanced_avatar.dart';
+ 
++import '../../config/app_colors.dart';
+ import '../../config/base_url_config.dart';
++import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+ 
+ class CustomAvatar extends StatelessWidget {
+   final String? path;
+-  final String firstname;
+-  final String lastname;
++  final String? firstname;
++  final String? lastname;
+   final double radius;
+   final double borderWidth;
+   final Color borderColor;
+ 
+   const CustomAvatar({
+-    required this.firstname, required this.lastname, Key? key,
++    this.firstname,
++    this.lastname,
++    super.key,
+     this.path,
+     this.radius = 50.0,
+     this.borderWidth = 2.0,
+     this.borderColor = Colors.white,
+-  }) : super(key: key);
++  });
++
++  // Custom cache manager with a 7-day duration
++  static final CacheManager _customCacheManager = CacheManager(
++    Config(
++      'imageKeyConstruction',
++      stalePeriod: const Duration(days: 7),
++    ),
++  );
+ 
+   @override
+-  Widget build(BuildContext context) {
+-    return path != null
+-        ? CachedNetworkImage(
+-      imageUrl: '${BaseUrlConfig.getBaseUrl}/${path!}',
+-      fit: BoxFit.cover,
+-      imageBuilder: (context, imageProvider) => CircleAvatar(
+-        radius: radius,
+-        backgroundImage: imageProvider,
+-        backgroundColor: borderColor,
+-      ),
+-      placeholder: (context, url) => CircularProgressIndicator(strokeWidth: borderWidth),
+-      errorWidget: (context, url, error) => const Icon(Icons.error),
+-    )
+-        : AdvancedAvatar(
+-      name: '$firstname $lastname',
+-      decoration: BoxDecoration(
+-        color: AppColors.primaryColor,
+-        shape: BoxShape.circle,
+-        border: Border.all(color: borderColor, width: borderWidth),
+-      ),
+-      radius: radius,
+-    );
+-  }
++  Widget build(BuildContext context) => path != null
++      ? CachedNetworkImage(
++          imageUrl: '${BaseUrlConfig.getBaseUrl}/${path!}',
++          fit: BoxFit.cover,
++          imageBuilder: (context, imageProvider) => CircleAvatar(
++            radius: radius,
++            backgroundImage: imageProvider,
++            backgroundColor: borderColor,
++          ),
++          placeholder: (context, url) => CircularProgressIndicator(strokeWidth: borderWidth),
++          errorWidget: (context, url, error) => const Icon(Icons.error),
++          cacheManager: _customCacheManager,
++        )
++      : AdvancedAvatar(
++          style: TextStyle(fontSize: radius * 0.5),
++          size: radius*1.2,
++          name: '$firstname $lastname',
++          decoration: const BoxDecoration(color: AppColors.primaryColor, shape: BoxShape.circle),
++        );
+ }

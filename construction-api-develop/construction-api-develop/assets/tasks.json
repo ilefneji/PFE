@@ -1,0 +1,584 @@
+[
+    {
+        "task": {
+            "name": "Installation de chantier",
+            "description": "Vérifier l'approbation des plans",
+            "taskControls": [
+                {
+                    "name": "Vérification des plans",
+                    "description": "S'assurer que les plans sont approuvés par les responsables.",
+                    "referencePath": "/path/to/plan-approval"
+                }
+            ]
+        }
+    },
+    {
+        "task": {
+            "name": "Terrassement",
+            "description": "Vérification et réception des différentes étapes du terrassement.",
+            "taskControls": [
+                {
+                    "name": "Réception d'implantation",
+                    "description": "Vérifier que l'implantation du chantier est conforme aux plans.",
+                    "referencePath": "/path/to/implantation-check"
+                },
+                {
+                    "name": "Réception côte de projet",
+                    "description": "Vérifier la réception des cotes du projet pour s'assurer de la conformité.",
+                    "referencePath": "/path/to/project-level-check"
+                },
+                {
+                    "name": "Réception des axes",
+                    "description": "Confirmer que les axes du chantier sont bien définis et conformes.",
+                    "referencePath": "/path/to/axes-check"
+                },
+                {
+                    "name": "Réception du levée topographique (avant et après)",
+                    "description": "Vérifier les levées topographiques avant et après les travaux de terrassement.",
+                    "referencePath": "/path/to/topographical-survey"
+                }
+            ]
+        }
+    },
+    {
+        "task": {
+            "name": "Remblais",
+            "description": "Vérification et contrôle des étapes du remblais.",
+            "taskControls": [
+                {
+                    "name": "Identification de la provenance des remblais",
+                    "description": "Vérifier l'origine des remblais pour assurer leur conformité.",
+                    "referencePath": "/path/to/soil-origin-check"
+                },
+                {
+                    "name": "Prélèvement et essai des remblais (essai de bleu de méthylène)",
+                    "description": "Effectuer des essais de prélèvement des remblais, y compris l'essai de bleu de méthylène.",
+                    "referencePath": "/path/to/methylene-blue-test"
+                },
+                {
+                    "name": "Analyse granulométrique",
+                    "description": "Analyser la granulométrie des remblais pour s'assurer de leur adéquation avec les exigences.",
+                    "referencePath": "/path/to/granulometric-analysis"
+                },
+                {
+                    "name": "Equivalence de sable",
+                    "description": "Effectuer des tests d'équivalence de sable pour vérifier la qualité des remblais.",
+                    "referencePath": "/path/to/sand-equivalence-test"
+                },
+                {
+                    "name": "Réception des couches",
+                    "description": "Vérifier que les couches de remblais sont correctement mises en place et conformes.",
+                    "referencePath": "/path/to/layer-reception"
+                },
+                {
+                    "name": "Essais de compactage",
+                    "description": "Réaliser des essais de compactage pour vérifier la densité des remblais.",
+                    "referencePath": "/path/to/compaction-test"
+                },
+                {
+                    "name": "Résultat de compactage",
+                    "description": "Vérifier les résultats des essais de compactage pour s'assurer de la conformité des remblais.",
+                    "referencePath": "/path/to/compaction-result"
+                }
+            ]
+        }
+    },
+    {
+        "task": {
+            "name": "Fondation",
+            "description": "Vérification et contrôle des étapes de la fondation.",
+            "taskControls": [
+                {
+                    "name": "Prélèvement sol",
+                    "description": "Effectuer des prélèvements de sol pour analyse.",
+                    "referencePath": "/path/to/soil-sampling"
+                },
+                {
+                    "name": "Réception fond de fouille",
+                    "description": "Vérifier que le fond de fouille est conforme aux spécifications avant la pose des fondations.",
+                    "referencePath": "/path/to/foundation-bed-reception"
+                },
+                {
+                    "name": "Etude de formulation",
+                    "description": "Réaliser une étude de formulation pour déterminer les matériaux et les proportions nécessaires à la fondation.",
+                    "referencePath": "/path/to/formulation-study"
+                },
+                {
+                    "name": "Identification des sables",
+                    "description": "Identifier les types de sable utilisés dans les fondations pour assurer leur conformité aux normes.",
+                    "referencePath": "/path/to/sand-identification"
+                }
+            ]
+        }
+    },
+    {
+        "task": {
+            "name": "Fouille",
+            "description": "Vérification et contrôle des différentes étapes de la fouille.",
+            "taskControls": [
+                {
+                    "name": "Réception des axes",
+                    "description": "Vérifier que les axes de la fouille sont correctement définis et conformes aux plans.",
+                    "referencePath": "/path/to/axes-reception"
+                },
+                {
+                    "name": "En plein masse",
+                    "description": "Vérification des conditions du sol en plein masse avant toute intervention.",
+                    "referencePath": "/path/to/soil-condition"
+                },
+                {
+                    "name": "Réception des dimensions",
+                    "description": "Confirmer que les dimensions de la fouille respectent les spécifications des plans.",
+                    "referencePath": "/path/to/dimension-reception"
+                }
+            ]
+        }
+    },
+    {
+        "task": {
+            "name": "Betonnage",
+            "description": "Contrôles et vérifications des différentes étapes de bétonnage.",
+            "taskControls": [
+                {
+                    "name": "Le béton livré correspond à la catégorie prévue",
+                    "description": "Vérifier que le béton livré correspond à la catégorie de béton prévue dans le plan.",
+                    "referencePath": "/path/to/conformity-check"
+                },
+                {
+                    "name": "Gros béton",
+                    "description": "Effectuer le test d’affaissement du cône d’ABRAMS (slump test) pour vérifier la consistance du béton.",
+                    "referencePath": "/path/to/slump-test"
+                },
+                {
+                    "name": "Semelle",
+                    "description": "Vérifier que la température ambiante est dans la plage acceptable pour le béton.",
+                    "referencePath": "/path/to/ambient-temperature"
+                },
+                {
+                    "name": "Longrine",
+                    "description": "Vérifier que la température du béton est dans la plage acceptable.",
+                    "referencePath": "/path/to/concrete-temperature"
+                },
+                {
+                    "name": "Semelle filante",
+                    "description": "Vérifier la provenance du béton utilisé dans la construction.",
+                    "referencePath": "/path/to/concrete-source"
+                },
+                {
+                    "name": "Poteau",
+                    "description": "Vérifier que le délai entre le début de la fabrication et la fin du coulage du béton est conforme à la norme.",
+                    "referencePath": "/path/to/concreting-time"
+                },
+                {
+                    "name": "Chape",
+                    "description": "S'assurer que la mise en place de la chape est conforme aux spécifications du béton de convenance.",
+                    "referencePath": "/path/to/placement-conformance"
+                },
+                {
+                    "name": "Dalle",
+                    "description": "Vérifier que le traitement de la surface de reprise de bétonnage est conforme à la procédure établie.",
+                    "referencePath": "/path/to/surface-treatment"
+                },
+                {
+                    "name": "Poutre/Linteau/Chainage",
+                    "description": "Vérifier que la hauteur de coulage ne dépasse pas 1.50m.",
+                    "referencePath": "/path/to/casting-height"
+                },
+                {
+                    "name": "Voile",
+                    "description": "Vérifier que l’épaisseur vibrée du béton est inférieure à 20 cm.",
+                    "referencePath": "/path/to/vibrated-thickness"
+                },
+                {
+                    "name": "Système de cure",
+                    "description": "Vérifier si le système de cure a été mis en place immédiatement après le bétonnage des surfaces planes.",
+                    "referencePath": "/path/to/cure-system"
+                },
+                {
+                    "name": "Produit anti-abrasion",
+                    "description": "Vérifier l'utilisation de produit anti-abrasion pour la surface du béton.",
+                    "referencePath": "/path/to/abrasion-product"
+                },
+                {
+                    "name": "Composition du béton",
+                    "description": "Vérifier la composition du béton pour s'assurer qu'elle respecte les spécifications.",
+                    "referencePath": "/path/to/concrete-composition"
+                },
+                {
+                    "name": "Classe du ciment",
+                    "description": "Vérifier la classe du ciment utilisé dans le béton.",
+                    "referencePath": "/path/to/cement-class"
+                },
+                {
+                    "name": "Classe du sable",
+                    "description": "Vérifier la classe du sable utilisé dans le béton.",
+                    "referencePath": "/path/to/sand-class"
+                },
+                {
+                    "name": "Classe du gravier/Gros béton",
+                    "description": "Vérifier la classe du gravier utilisé pour le béton de gros.",
+                    "referencePath": "/path/to/gravel-class"
+                },
+                {
+                    "name": "Essais d'écrasement du béton",
+                    "description": "Effectuer des essais d'écrasement du béton pour tester sa résistance.",
+                    "referencePath": "/path/to/compression-test"
+                },
+                {
+                    "name": "Réception des axes des poteaux",
+                    "description": "Vérifier les axes des poteaux pour s'assurer qu'ils sont conformes aux plans.",
+                    "referencePath": "/path/to/pole-axes-reception"
+                },
+                {
+                    "name": "Réception de la verticalité des poteaux",
+                    "description": "Vérifier la verticalité des poteaux pour s'assurer qu'ils sont installés correctement.",
+                    "referencePath": "/path/to/pole-verticality"
+                },
+                {
+                    "name": "Réception des réservations",
+                    "description": "Vérifier que les réservations sont conformes aux spécifications du projet.",
+                    "referencePath": "/path/to/reservations-reception"
+                },
+                {
+                    "name": "Essais d'écrasement des hourdis",
+                    "description": "Effectuer des essais d'écrasement pour tester la résistance des hourdis.",
+                    "referencePath": "/path/to/ceiling-compression-test"
+                },
+                {
+                    "name": "Utilisation d'adjuvant dans le béton",
+                    "description": "Vérifier l'utilisation des adjuvants dans le béton pour assurer ses caractéristiques.",
+                    "referencePath": "/path/to/admixture-use"
+                },
+                {
+                    "name": "Prélèvement des éprouvettes",
+                    "description": "Effectuer le prélèvement des éprouvettes de béton pour tester sa résistance.",
+                    "referencePath": "/path/to/sample-extraction"
+                },
+                {
+                    "name": "Démoulage et stockage des éprouvettes",
+                    "description": "Vérifier que le démoulage et le stockage des éprouvettes se font correctement.",
+                    "referencePath": "/path/to/sample-demolding"
+                },
+                {
+                    "name": "Lissage manuel ou par hélicoptère",
+                    "description": "Vérifier la conformité du lissage de la surface du béton, manuellement ou par hélicoptère.",
+                    "referencePath": "/path/to/surface-finishing"
+                },
+                {
+                    "name": "Conformité du sciage au plan",
+                    "description": "Vérifier que le sciage du béton respecte les plans de coupe prévus.",
+                    "referencePath": "/path/to/cutting-compliance"
+                },
+                {
+                    "name": "Mise en place du joint de dilatation",
+                    "description": "Vérifier que les joints de dilatation sont bien installés selon les spécifications.",
+                    "referencePath": "/path/to/dilation-joint"
+                },
+                {
+                    "name": "Mise en place de joint de retrait",
+                    "description": "Vérifier que les joints de retrait sont installés correctement.",
+                    "referencePath": "/path/to/contraction-joint"
+                },
+                {
+                    "name": "Réception après décoffrage",
+                    "description": "Vérifier la qualité du béton après décoffrage pour s'assurer de sa conformité.",
+                    "referencePath": "/path/to/decoffrage-reception"
+                },
+                {
+                    "name": "Vérification de l'état de surface visuellement",
+                    "description": "Effectuer une inspection visuelle pour vérifier l'état de la surface du béton.",
+                    "referencePath": "/path/to/visual-surface-check"
+                },
+                {
+                    "name": "Vérification des résultats d'écrasement",
+                    "description": "Vérifier les résultats des essais d'écrasement pour s'assurer que le béton respecte les normes.",
+                    "referencePath": "/path/to/compression-results"
+                }
+            ]
+        }
+    },
+    {
+        "task": {
+            "name": "Ferraillage",
+            "description": "Vérification et contrôle des différentes étapes du ferraillage dans le chantier.",
+            "taskControls": [
+                {
+                    "name": "Réception des aciers pré assemblés ou assemblage des aciers",
+                    "description": "Vérifier que les aciers pré assemblés ou assemblés sur place respectent les plans et spécifications.",
+                    "referencePath": "/path/to/reception-assemblies"
+                },
+                {
+                    "name": "Gros Béton",
+                    "description": "Vérification visuelle de l'acier pour s'assurer qu'il est propre, sans laitance, boue, ou rouille.",
+                    "referencePath": "/path/to/steel-visual-inspection"
+                },
+                {
+                    "name": "Semelle",
+                    "description": "Vérifier la fixation et l'intégrité du ferraillage dans les semelles.",
+                    "referencePath": "/path/to/semelle-reinforcement"
+                },
+                {
+                    "name": "Longrine",
+                    "description": "Vérification de la verticalité et horizontalité du ferraillage dans les longrines.",
+                    "referencePath": "/path/to/longrine-verification"
+                },
+                {
+                    "name": "Semelle Filante",
+                    "description": "Vérification du bon positionnement du ferraillage dans les semelles filantes.",
+                    "referencePath": "/path/to/semelle-filante-positioning"
+                },
+                {
+                    "name": "Poteau",
+                    "description": "Vérification de l'enrobage et de la mise en place des cales dans les poteaux.",
+                    "referencePath": "/path/to/poteau-enrobage"
+                },
+                {
+                    "name": "Chape",
+                    "description": "Vérification de la conformité des aciers assemblés sur place avec les plans de chape.",
+                    "referencePath": "/path/to/chape-compliance"
+                },
+                {
+                    "name": "Dalle",
+                    "description": "Vérification du nombre et du diamètre des barres d'acier dans les dalles.",
+                    "referencePath": "/path/to/dalle-reinforcement"
+                },
+                {
+                    "name": "Poutre/Linteau/Chainage",
+                    "description": "Vérification du nombre, du diamètre et de la position des cadres dans les poutres et linteaux.",
+                    "referencePath": "/path/to/poutre-linteau-reinforcement"
+                },
+                {
+                    "name": "Voile",
+                    "description": "Vérification de la position et du nombre des étriers, épingles, et autres éléments dans les voiles.",
+                    "referencePath": "/path/to/voile-reinforcement"
+                }
+            ]
+        }
+    },
+    {
+        "task": {
+            "name": "Coffrage",
+            "description": "Vérification et contrôle des différentes étapes de la mise en place du coffrage dans le chantier.",
+            "taskControls": [
+                {
+                    "name": "Réception du ferraillage",
+                    "description": "Vérifier que le ferraillage est bien accepté et conforme aux plans.",
+                    "referencePath": "/path/to/reception-ferraillage"
+                },
+                {
+                    "name": "Gros Béton",
+                    "description": "Vérification de la qualité et du type de coffrage, ainsi que sa mise en œuvre pour s'assurer qu'il est adapté au classement du parement (ordinaire, soigné, spécial).",
+                    "referencePath": "/path/to/gros-beton-coffrage"
+                },
+                {
+                    "name": "Semelle",
+                    "description": "Vérification de la conformité des dimensions du coffrage pour les semelles.",
+                    "referencePath": "/path/to/semelle-dimensions"
+                },
+                {
+                    "name": "Longrine",
+                    "description": "Vérification de la propreté du coffrage dans les longrines.",
+                    "referencePath": "/path/to/longrine-proprete"
+                },
+                {
+                    "name": "Semelle Filante",
+                    "description": "Vérification de l'aspérité du coffrage dans les semelles filantes.",
+                    "referencePath": "/path/to/semelle-filante-aspirite"
+                },
+                {
+                    "name": "Poteau",
+                    "description": "Vérification de la planéité du coffrage dans les poteaux.",
+                    "referencePath": "/path/to/poteau-planeite"
+                },
+                {
+                    "name": "Chape",
+                    "description": "Vérification de l'étanchéité du coffrage pour la chape.",
+                    "referencePath": "/path/to/chape-etancheite"
+                },
+                {
+                    "name": "Dalle",
+                    "description": "Vérification de la rigidité du coffrage pour les dalles.",
+                    "referencePath": "/path/to/dalle-rigidite"
+                },
+                {
+                    "name": "Poutre/Linteau/Chainage",
+                    "description": "Vérification que le panneau de coffrage a été enduit d'un produit décoffrant.",
+                    "referencePath": "/path/to/poutre-linteau-decoffrant"
+                },
+                {
+                    "name": "Voile",
+                    "description": "Vérification que les boîtes de réservation et inserts sont en place, solidement fixés, et que les autres éléments comme le masticage des trous et blessures sont effectués.",
+                    "referencePath": "/path/to/voile-inserts"
+                },
+                {
+                    "name": "Réglage du Panneau",
+                    "description": "Vérification que le réglage du panneau de coffrage est conforme aux plans.",
+                    "referencePath": "/path/to/reglage-panneau"
+                },
+                {
+                    "name": "Tiges de Serrage",
+                    "description": "Vérification que les tiges de serrage sont en place et correctement positionnées.",
+                    "referencePath": "/path/to/tiges-serrage"
+                },
+                {
+                    "name": "Contreventements",
+                    "description": "Vérification que les contreventements sont bien installés et sécurisés.",
+                    "referencePath": "/path/to/contreventements"
+                }
+            ]
+        }
+    },
+    {
+        "task": {
+            "name": "Assainissement",
+            "description": "Vérification et contrôle des différentes étapes du processus d'assainissement pour garantir la conformité des travaux.",
+            "taskControls": [
+                {
+                    "name": "Stockage des tubes",
+                    "description": "Vérifier que les tubes sont stockés à l'abri sur un rack approprié.",
+                    "referencePath": "/path/to/storage-tubes"
+                },
+                {
+                    "name": "Traçage avant ouverture tranchée",
+                    "description": "Vérification du traçage effectué avant l'ouverture de la tranchée pour l'installation des conduites.",
+                    "referencePath": "/path/to/tracing-before-trench"
+                },
+                {
+                    "name": "Respect des épaisseurs et de la qualité du remblais",
+                    "description": "Contrôler que les épaisseurs et la qualité du remblais respectent les spécifications.",
+                    "referencePath": "/path/to/embankment-thickness-quality"
+                },
+                {
+                    "name": "Vérification du diamètre, marque, épaisseurs tubes",
+                    "description": "Vérifier le diamètre, la marque et l'épaisseur des tubes pour s'assurer qu'ils respectent les spécifications.",
+                    "referencePath": "/path/to/pipe-diameter-thickness"
+                },
+                {
+                    "name": "Vérification des cotes par rapport au plan d'exécution",
+                    "description": "Vérification des cotes des tubes par rapport au plan d'exécution pour s'assurer de leur conformité.",
+                    "referencePath": "/path/to/measurement-plan-compliance"
+                },
+                {
+                    "name": "Préparation support avant collage",
+                    "description": "Vérification de la préparation du support avant le collage des tubes.",
+                    "referencePath": "/path/to/support-preparation"
+                },
+                {
+                    "name": "Préparation du lit de sable",
+                    "description": "Contrôler la préparation du lit de sable avant l'installation des tubes.",
+                    "referencePath": "/path/to/sand-bed-preparation"
+                },
+                {
+                    "name": "Vérification de la cote fil d'eau",
+                    "description": "Vérification de la cote du fil d'eau pour assurer un bon écoulement.",
+                    "referencePath": "/path/to/waterline-spot-verification"
+                },
+                {
+                    "name": "Essai d'étanchéité (mise en eau)",
+                    "description": "Réalisation d'un essai d'étanchéité en mettant en eau les conduites.",
+                    "referencePath": "/path/to/water-tightness-test"
+                },
+                {
+                    "name": "Vérification faite lors du coulage béton",
+                    "description": "Vérification de l'installation des conduites lors du coulage du béton pour s'assurer de leur bon positionnement.",
+                    "referencePath": "/path/to/verification-concrete-pour"
+                },
+                {
+                    "name": "Implantation des conduites",
+                    "description": "Vérification de l'implantation correcte des conduites dans la tranchée.",
+                    "referencePath": "/path/to/pipe-implantation"
+                },
+                {
+                    "name": "Essai d'écoulement",
+                    "description": "Réalisation d'un essai d'écoulement pour vérifier la performance des conduites.",
+                    "referencePath": "/path/to/drainage-test"
+                }
+            ]
+        }
+    },
+    {
+        "task": {
+            "name": "Regard",
+            "description": "Vérification et contrôle des différentes étapes liées à l'installation des regards dans le projet.",
+            "taskControls": [
+                {
+                    "name": "Vérifier l'approbation des plans",
+                    "description": "S'assurer que les plans des regards ont été approuvés avant le démarrage des travaux.",
+                    "referencePath": "/path/to/plans-approval"
+                },
+                {
+                    "name": "Vérifier la dimension des regards",
+                    "description": "Vérification des dimensions des regards pour qu'elles respectent les spécifications et les besoins du projet.",
+                    "referencePath": "/path/to/manhole-dimensions"
+                },
+                {
+                    "name": "Vérifier la cote fil d'eau",
+                    "description": "Contrôle de la cote du fil d'eau pour garantir un bon écoulement dans les regards.",
+                    "referencePath": "/path/to/waterline-verification"
+                },
+                {
+                    "name": "Essai d'étanchéité (mise en eau)",
+                    "description": "Réalisation d'un essai d'étanchéité pour vérifier l'étanchéité des regards en les mettant en eau.",
+                    "referencePath": "/path/to/water-tightness-test"
+                },
+                {
+                    "name": "Implantation des regards",
+                    "description": "Vérification de l'implantation des regards selon les plans et la bonne disposition sur le terrain.",
+                    "referencePath": "/path/to/manhole-implantation"
+                }
+            ]
+        }
+    },
+    {
+        "task": {
+            "name": "Bordure",
+            "description": "Vérification et contrôle des différentes étapes liées à l'installation des bordures dans le projet.",
+            "taskControls": []
+        }
+    },
+    {
+        "task": {
+            "name": "Caniveau",
+            "description": "Vérification et contrôle des différentes étapes liées à l'installation des caniveaux dans le projet.",
+            "taskControls": []
+        }
+    },
+    {
+        "task": {
+            "name": "Voiries",
+            "description": "Vérification et contrôle des différentes étapes liées à la construction des voiries, y compris les couches de fondation et de revêtement.",
+            "taskControls": [
+                {
+                    "name": "Vérification de l'approbation des plans",
+                    "description": "S'assurer que les plans de voirie ont été approuvés et sont conformes aux exigences du projet.",
+                    "referencePath": "/path/to/approved-plans"
+                },
+                {
+                    "name": "Vérification de la spécification et l'épaisseur des couches",
+                    "description": "Contrôler les spécifications et l'épaisseur des différentes couches de la voirie pour garantir leur conformité.",
+                    "referencePath": "/path/to/layer-thickness-specifications"
+                },
+                {
+                    "name": "Vérification de l'application de la couche de fondation",
+                    "description": "S'assurer que la couche de fondation a été correctement appliquée conformément aux spécifications du plan.",
+                    "referencePath": "/path/to/foundation-layer-application"
+                },
+                {
+                    "name": "Vérification de l'application de la couche de base",
+                    "description": "Vérifier que la couche de base a été correctement posée selon les exigences du projet.",
+                    "referencePath": "/path/to/base-layer-application"
+                },
+                {
+                    "name": "Vérification de l'application de la couche de forme",
+                    "description": "Contrôler que la couche de forme a été correctement appliquée et respecte les spécifications.",
+                    "referencePath": "/path/to/shape-layer-application"
+                },
+                {
+                    "name": "Vérification de l'application du revêtement",
+                    "description": "S'assurer que le revêtement final a été appliqué correctement pour garantir la durabilité de la voirie.",
+                    "referencePath": "/path/to/road-coating-application"
+                }
+            ]
+        }
+    }
+]

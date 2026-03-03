@@ -1,0 +1,17 @@
+name: expand_widget
+description: Ability to easily expand and retract a widget collection or text
+version: 3.1.1
+homepage: https://github.com/jesusrp98/expand_widget
+
+environment:
+  flutter: '>=3.3.0'
+  sdk: '>=2.18.0 <3.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: '>=3.0.0 <4.0.0'

@@ -1,0 +1,141 @@
+pipeline {
+    agent any
+   
+    environment {
+        FLUTTER_HOME = '/usr/local/flutter'
+        PATH = "${env.FLUTTER_HOME}/bin:${env.PATH}"
+        APK_OUTPUT_PATH = "build/app/outputs/flutter-apk/app-release.apk"
+         // Set your environment variables (email, recipients, etc.)
+        GMAIL_USER = 'MS_4W1ltL@trial-zr6ke4np8x9gon12.mlsender.net' // Your Gmail address
+        GMAIL_PASS = 'i97gnSxgBbz1CawP' // Gmail App Password
+        RECEIVER = 'cc:mouaffak.said@zeta-box.com' // Recipient email
+        RECEIVER2 ='mohamedali.adweni@zeta-box.com'
+        RECEIVER3 = 'cc:mohamedaliadweni@gmail.com'
+        RECEIVER4 = 'cc:ramzi.hamza@zeta-box.com'
+        RECEIVER5 = 'cc:maha.sakka@zeta-box.com'
+
+
+
+    }
+
+    stages {
+
+
+        stage('Install Flutter Dependencies') {
+            when{
+               anyOf{	
+                  branch 'develop'
+               }
+            }
+            steps {
+                sh "git config --global --add safe.directory /usr/local/flutter"
+                sh "flutter clean"
+
+                sh 'flutter pub get'
+                sh 'flutter doctor'
+
+            }
+        }
+
+      stage('Build APK') {
+          when{
+               anyOf{	
+                  branch 'develop'
+               }
+              }
+          steps {
+
+             sh 'flutter build apk --release '
+
+        }
+
+           post {
+               success {
+                  archiveArtifacts artifacts: "${APK_OUTPUT_PATH}", allowEmptyArchive: false
+             }
+          }
+      }
+
+
+stage('Rename APK File') {
+            when{
+               anyOf{	
+                  branch 'develop'
+               }
+            }
+    steps {
+        script {
+            // Set the output path for the original APK
+            def apkFilePath = "build/app/outputs/flutter-apk/app-release.apk"
+            def timeZone = TimeZone.getTimeZone('Africa/Tunis')
+
+            // Generate the new APK name with the desired format
+            def formattedDate = new Date().format("dd-MM-yyyy_HH:mm", timeZone)
+            def newApkName = "Construction_${formattedDate}.apk"
+
+            // Set the path to rename the file
+            def newApkFilePath = "build/app/outputs/flutter-apk/${newApkName}"
+
+            // Rename the APK file
+            sh "mv ${apkFilePath} ${newApkFilePath}"
+
+            // Set the renamed APK path as an environment variable to use later
+            env.RENAMED_APK_PATH = newApkFilePath
+            env.APK_NAME = newApkName
+        }
+    }
+}
+        stage('Upload APK to S3') {
+            when{
+               anyOf{	
+                  branch 'develop'
+               }
+            }
+            steps {
+                script {
+
+                    sh "aws s3 cp ${env.RENAMED_APK_PATH}  s3://zetaboxconstruction/"
+                }
+            }
+        }
+
+stage('Send APK via Email') {
+            when{
+               anyOf{	
+                  branch 'develop'
+               }
+            }
+            steps {
+                script {
+
+
+                  //  def apkFilePath = 'app/build/outputs/apk/release/app-release.apk' // Adjust the APK path
+                    emailext (//body: 'The APK is attached for installation. '${env.BUILD_URL},
+                             body: """
+<p>We are pleased to inform you that the latest build of the application is now available. You can download the APK using the link below:</p>
+<p><a href="https://zetaboxconstruction.s3.amazonaws.com/${env.APK_NAME}"><strong>Download the APK here</strong></a></p>
+                                """,
+                             subject: 'APK Build',
+                             from: "${GMAIL_USER}",
+                             to: "${RECEIVER2}, ${RECEIVER}, ${RECEIVER3}, ${RECEIVER4}, ${RECEIVER5}" ,
+                             attachLog: false,
+                             //attachmentsPattern: "compressed_apk.zip",
+                             replyTo: "${GMAIL_USER}",
+                             mimeType: 'text/html'
+                        )
+                }
+            }
+        }
+
+
+
+}
+
+post {
+        failure {
+            mail to: 'mouaffak.said@zeta-box.com',
+                 subject: "Flutter Build Failed: ${currentBuild.fullDisplayName}",
+                 body: "Something went wrong. Please check the Jenkins logs for details."
+        }
+    }
+}
